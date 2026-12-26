@@ -117,42 +117,69 @@ function tilt(){
   });
 }
 
-/* hero particle field: recycled dust forming a slow vortex */
+/* hero field: 3D particle torus (recycling loop) projected on canvas */
 function field(){
   const c=document.getElementById('field'); if(!c) return;
-  const ctx=c.getContext('2d'); let w,h,pts=[],raf;
+  const ctx=c.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DPR=Math.min(devicePixelRatio||1,2);
-  function size(){
+  let w=0,h=0,pts=[],raf=null,t=0;
+
+  function build(){
     w=c.clientWidth; h=c.clientHeight;
     c.width=w*DPR; c.height=h*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
-    const n=Math.min(150, Math.round(w*h/12000));
-    pts=Array.from({length:n},()=>({
-      a:Math.random()*Math.PI*2, r:Math.random()*Math.min(w,h)*.55+30,
-      s:.0009+Math.random()*.0022, z:.3+Math.random()*.9, o:.15+Math.random()*.5
-    }));
-  }
-  function draw(){
-    ctx.clearRect(0,0,w,h);
-    const cx=w*.68, cy=h*.5;
-    pts.forEach(p=>{
-      p.a+=p.s;
-      const x=cx+Math.cos(p.a)*p.r*(1+.12*Math.sin(p.a*3));
-      const y=cy+Math.sin(p.a)*p.r*.55;
-      ctx.beginPath();
-      ctx.fillStyle=`rgba(24,227,164,${p.o})`;
-      ctx.arc(x,y,p.z*1.6,0,7);
-      ctx.fill();
-    });
-    ctx.strokeStyle='rgba(24,227,164,.08)'; ctx.lineWidth=1;
-    for(let i=0;i<3;i++){
-      ctx.beginPath();
-      ctx.ellipse(cx,cy,Math.min(w,h)*.28+i*46,Math.min(w,h)*.16+i*26,0,0,7);
-      ctx.stroke();
+    const N = w<620 ? 150 : 460;
+    pts=[];
+    for(let i=0;i<N;i++){
+      const u=Math.random()*Math.PI*2, v=Math.random()*Math.PI*2;
+      const R=1 + (Math.random()*0.12-0.06);
+      pts.push({u,v,R, hue: Math.random()<0.12?1:0, sp:0.15+Math.random()*0.35});
     }
-    raf=requestAnimationFrame(draw);
   }
-  size(); draw();
-  addEventListener('resize',()=>{cancelAnimationFrame(raf); size(); draw();});
+
+  function frame(){
+    t+=0.006;
+    ctx.clearRect(0,0,w,h);
+    const cx=w*(w<620?0.5:0.7), cy=h*(w<620?0.72:0.5);
+    const scale=Math.min(w,h)*(w<620?0.26:0.28);
+    const rotX=0.52+Math.sin(t*0.6)*0.08, rotY=t*0.9;
+
+    // soft core
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,scale*1.5);
+    g.addColorStop(0,'rgba(24,227,164,.20)');
+    g.addColorStop(.45,'rgba(24,227,164,.05)');
+    g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,scale*1.5,0,7); ctx.fill();
+
+    const proj=[];
+    for(const p of pts){
+      const a=p.u + t*p.sp*2, b=p.v + t*p.sp;
+      const r=p.R*0.62; // tube radius
+      const x0=Math.cos(a)*(1+r*Math.cos(b));
+      const y0=Math.sin(a)*(1+r*Math.cos(b));
+      const z0=r*Math.sin(b);
+      // rotate Y
+      let x1=x0*Math.cos(rotY)-z0*Math.sin(rotY);
+      let z1=x0*Math.sin(rotY)+z0*Math.cos(rotY);
+      // rotate X
+      let y1=y0*Math.cos(rotX)-z1*Math.sin(rotX);
+      let z2=y0*Math.sin(rotX)+z1*Math.cos(rotX);
+      const persp=2.2/(2.2+z2*0.8);
+      proj.push({x:cx+x1*scale*persp, y:cy+y1*scale*persp, z:z2, s:persp, gold:p.hue});
+    }
+    proj.sort((a,b)=>a.z-b.z);
+    for(const q of proj){
+      const dim = w<620 ? 0.55 : 1;
+      const alpha=Math.max(.05, Math.min(.85, (1.6-q.z)/2.6)) * (0.35+0.65*q.s) * dim;
+      ctx.fillStyle = q.gold ? `rgba(255,200,97,${alpha*0.85})` : `rgba(24,227,164,${alpha})`;
+      const rad=Math.max(.6, 2.1*q.s);
+      ctx.beginPath(); ctx.arc(q.x,q.y,rad,0,7); ctx.fill();
+    }
+    if(!reduce) raf=requestAnimationFrame(frame);
+  }
+
+  build(); frame();
+  addEventListener('resize',()=>{ cancelAnimationFrame(raf); build(); if(reduce) frame(); });
 }
 
 async function marquee(){
@@ -184,7 +211,24 @@ function newRef(){
   return `DW-${d.getFullYear().toString().slice(2)}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${n}`;
 }
 
+
+async function liveCard(){
+  const set=(k,v)=>{ const el=document.querySelector(`[data-live="${k}"]`); if(el) el.textContent=v; };
+  try{
+    const c=await (await fetch('assets/data/centers.json')).json();
+    set('centers', c.length);
+    set('govs', new Set(c.map(x=>x.governorate).filter(Boolean)).size);
+  }catch(e){}
+  try{
+    const p=await (await fetch('assets/data/prices.json')).json();
+    set('prices', p.length);
+    const upd=p.map(x=>x.updated).filter(Boolean).sort().pop();
+    if(upd) set('updated', upd);
+  }catch(e){}
+}
+
 addEventListener('DOMContentLoaded',()=>{
   injectLayout(); reveal(); counters(); tilt(); marquee();
   if(document.getElementById('field')) field();
+  if(document.querySelector('[data-live]')) liveCard();
 });
