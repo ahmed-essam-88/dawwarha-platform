@@ -139,6 +139,25 @@ function show(ref){
 }
 
 /* ---------- admin ---------- */
+let SERVER_ORDERS=[];
+let SERVER_NOTE='';
+async function loadServerOrders(pass){
+  try{
+    const r=await fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pass})});
+    if(!r.ok) return false;
+    const j=await r.json();
+    SERVER_ORDERS=(j.orders||[]).map(o=>({
+      ref:String(o.ref||''),
+      type:o.type==='pickup'?'pickup':'shop',
+      name:o.name||'', phone:o.phone||'', address:o.address||'',
+      total:o.total!==''&&o.total!=null?Number(o.total):'', weight:o.total!==''&&o.total!=null?'':Number(o.total||0),
+      txn:o.txn||'', status:String(o.status||'pending').trim()||'pending',
+      items:[], created:o.time||''
+    }));
+    SERVER_NOTE=j.note||'';
+    return true;
+  }catch(e){ return false; }
+}
 function adminInit(){
   const gate=document.getElementById('gate'), panel=document.getElementById('panel');
   document.getElementById('gate-form').addEventListener('submit',async e=>{
@@ -146,15 +165,28 @@ function adminInit(){
     const pass=document.getElementById('pass').value;
     try{
       const r=await fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pass})});
-      if(r.ok){ gate.style.display='none'; panel.style.display='block'; sessionStorage.setItem('dw_admin',pass); renderAdmin(); return; }
+      if(r.ok){
+        await loadServerOrders(pass);
+        gate.style.display='none'; panel.style.display='block'; sessionStorage.setItem('dw_admin',pass); renderAdmin(); return;
+      }
     }catch(err){}
     alert('كلمة المرور غلط أو الخدمة مش متاحة. اللوحة دي بتفتح على السيرفر بكلمة مرور محفوظة في متغيرات البيئة.');
   });
   const saved=sessionStorage.getItem('dw_admin');
-  if(saved){ gate.style.display='none'; panel.style.display='block'; renderAdmin(); }
+  if(saved){ (async()=>{ await loadServerOrders(saved); gate.style.display='none'; panel.style.display='block'; renderAdmin(); })(); }
+}
+function adminDecide(ref,status){
+  updateOrder(ref,{status});
+  fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'decide',ref,status,pass:sessionStorage.getItem('dw_admin')})})
+    .then(r=>r.json()).then(j=>{ if(!j.ok) alert('اتحدّث محلياً بس، السيرفر رفض: '+(j.error||'')); }).catch(()=>{});
+  const i=SERVER_ORDERS.findIndex(o=>o.ref===ref); if(i>-1) SERVER_ORDERS[i].status=status;
+  renderAdmin();
 }
 function renderAdmin(){
-  const all=allOrders();
+  const seen=new Set(SERVER_ORDERS.map(o=>o.ref));
+  const all=SERVER_ORDERS.concat(allOrders().filter(o=>!seen.has(o.ref)));
+  const noteEl=document.getElementById('a-src');
+  if(noteEl) noteEl.textContent=SERVER_ORDERS.length?'المصدر: Google Sheet المركزي — '+SERVER_ORDERS.length+' طلب':(SERVER_NOTE?('الشيت المركزي: '+SERVER_NOTE):'مفيش طلبات على الشيت لسه');
   const t=document.getElementById('a-table');
   if(!all.length){ t.innerHTML='<tr><td colspan="6" class="muted">مفيش طلبات لسه.</td></tr>'; return; }
   t.innerHTML=all.map(o=>`<tr>
@@ -169,12 +201,8 @@ function renderAdmin(){
         <button class="chip" data-no="${o.ref}">إلغاء</button>
       </div></td>
   </tr>`).join('');
-  t.querySelectorAll('[data-ok]').forEach(b=>b.addEventListener('click',()=>{
-    updateOrder(b.dataset.ok,{status:'confirmed'}); fetch('/api/admin/decide',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ref:b.dataset.ok,status:'confirmed',pass:sessionStorage.getItem('dw_admin')})}).catch(()=>{}); renderAdmin();
-  }));
-  t.querySelectorAll('[data-no]').forEach(b=>b.addEventListener('click',()=>{
-    updateOrder(b.dataset.no,{status:'canceled'}); fetch('/api/admin/decide',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ref:b.dataset.no,status:'canceled',pass:sessionStorage.getItem('dw_admin')})}).catch(()=>{}); renderAdmin();
-  }));
+  t.querySelectorAll('[data-ok]').forEach(b=>b.addEventListener('click',()=>adminDecide(b.dataset.ok,'confirmed')));
+  t.querySelectorAll('[data-no]').forEach(b=>b.addEventListener('click',()=>adminDecide(b.dataset.no,'canceled')));
 }
 
 /* ---------- pickup ---------- */
