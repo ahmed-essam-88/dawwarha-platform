@@ -33,7 +33,7 @@ async function callGroq(key, messages) {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
     body: JSON.stringify({
-      model: process.env.CHAT_MODEL || 'llama-3.3-70b-versatile',
+      model: process.env.CHAT_MODEL || 'openai/gpt-oss-120b',
       messages: [{ role: 'system', content: SYSTEM }, ...messages],
       temperature: 0.4,
       max_tokens: 500,
