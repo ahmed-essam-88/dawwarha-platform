@@ -103,7 +103,24 @@
     if(has('دقه','دقة','accura','موديل','تصنيف')) return answerAccuracy();
     if(has('اثر','بيئه','co2','كربون')) return answerImpact();
     if(findMats(q).length) return answerSorting(q);
-    return {text:'أقدر أساعدك في: أسعار الخردة، أقرب مركز، طريقة الفرز، طلب الاستلام، والدفع. اسألني مثلاً: «مراكز بلاستيك في الإسكندرية» أو «سعر الكرتون كام» أو «إزاي أدفع».', links:[['المصنّف','classify.html'],['الخريطة','centers.html'],['الحاسبة','calculator.html']]};
+    return {general:true, text:'أقدر أساعدك في: أسعار الخردة، أقرب مركز، طريقة الفرز، طلب الاستلام، والدفع. اسألني مثلاً: «مراكز بلاستيك في الإسكندرية» أو «سعر الكرتون كام» أو «إزاي أدفع».', links:[['المصنّف','classify.html'],['الخريطة','centers.html'],['الحاسبة','calculator.html']]};
+  }
+
+  const history=[];
+  async function generalAnswer(q){
+    try{
+      const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({messages:history.concat([{role:'user',content:q}])})});
+      const j=await r.json().catch(function(){ return {}; });
+      if(r.ok && j.reply){
+        history.push({role:'user',content:q},{role:'assistant',content:j.reply});
+        if(history.length>8) history.splice(0, history.length-8);
+        return {text:j.reply};
+      }
+      return {text:(j.message||'المساعد العام مش متاح دلوقتي.')+'\nأقدر أساعدك في: المراكز، الأسعار، الفرز، الاستلام، والدفع.', links:[['الخريطة','centers.html'],['الحاسبة','calculator.html']]};
+    }catch(e){
+      return {text:'مش قادر أوصل للمساعد العام دلوقتي (مشكلة اتصال). أقدر أساعدك في: المراكز، الأسعار، الفرز، الاستلام، والدفع.', links:[['الخريطة','centers.html'],['الحاسبة','calculator.html']]};
+    }
   }
 
   function el(tag, cls, txt){ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
@@ -143,7 +160,15 @@
     async function ask(q){
       if(busy || !q.trim()) return;
       busy=true; add('user', q); await load();
-      const a=route(q); setTimeout(function(){ reply(a); busy=false; }, 220);
+      const a=route(q);
+      if(a && a.general){
+        const thinking=el('div','as-msg as-bot','…بفكر');
+        body.appendChild(thinking); body.scrollTop=body.scrollHeight;
+        const g=await generalAnswer(q);
+        thinking.remove(); reply(g); busy=false;
+        return;
+      }
+      setTimeout(function(){ reply(a); busy=false; }, 220);
     }
 
     btn.addEventListener('click',function(){

@@ -52,7 +52,7 @@ function injectLayout(){
           <a href="about.html#team">الفريق</a><a href="about.html#docs">التوثيق</a></div>
       </div>
       <div class="foot-bottom">
-        <span>© <span class="num">2026</span> دوّرها — مشروع هاكثون «ملتقى صنّاع المستقبل الرقمي»</span>
+        <span>© <span class="num">2026</span> دوّرها — منصة مصرية لإعادة تدوير المخلفات</span>
         <span>الدفع عبر فودافون كاش / إنستاباي إلى <b class="num">${SITE.phone}</b></span>
       </div>
     </div>`;
