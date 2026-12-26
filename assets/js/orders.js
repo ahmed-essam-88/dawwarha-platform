@@ -191,10 +191,10 @@ function pickupInit(){
 
 document.addEventListener('DOMContentLoaded',()=>{
   syncCartBadge();
-  const p=location.pathname.split('/').pop();
-  if(p==='shop.html'||p==='checkout.html') shopInit();
-  if(p==='checkout.html') checkoutInit();
-  if(p==='orders.html') trackingInit();
-  if(p==='admin.html') adminInit();
-  if(p==='pickup.html') pickupInit();
+  const p=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'') || 'index';
+  if(p==='shop'||p==='checkout') shopInit();
+  if(p==='checkout') checkoutInit();
+  if(p==='orders') trackingInit();
+  if(p==='admin') adminInit();
+  if(p==='pickup') pickupInit();
 });

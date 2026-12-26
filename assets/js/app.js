@@ -16,7 +16,7 @@ const SITE = {
 };
 
 function injectLayout(){
-  const page = location.pathname.split('/').pop() || 'index.html';
+  const page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/,'') || 'index';
   const nav = document.createElement('header');
   nav.className = 'nav';
   nav.innerHTML = `
@@ -27,7 +27,7 @@ function injectLayout(){
         <span>دوّرها</span>
       </a>
       <nav class="nav-links">
-        ${NAV.map(([h,t])=>`<a href="${h}" ${h===page?'aria-current="page"':''}>${t}</a>`).join('')}
+        ${NAV.map(([h,t])=>`<a href="${h}" ${h.replace(/\.html$/,'')===page?'aria-current="page"':''}>${t}</a>`).join('')}
       </nav>
       <a class="nav-cta" href="classify.html">افحص حاجتك <span aria-hidden="true">←</span></a>
       <button class="burger" aria-label="القائمة" aria-expanded="false">☰</button>
