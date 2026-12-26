@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>عرض دوّرها التقديمي</title>
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Readex Pro',sans-serif;background:#04070b;color:#eef7f3}
+.slide{width:1280px;height:720px;padding:64px 76px;page-break-after:always;position:relative;overflow:hidden;
+  background:radial-gradient(900px 500px at 85% -10%,rgba(24,227,164,.18),transparent 60%),#04070b}
+.slide:last-child{page-break-after:auto}
+h1{font-size:56px;margin:0 0 10px;line-height:1.2}
+h2{font-size:40px;margin:0 0 22px;color:#18e3a4}
+p{font-size:22px;line-height:1.7;color:#cfdcd8;margin:0 0 12px}
+.tag{display:inline-block;border:1px solid rgba(24,227,164,.4);color:#18e3a4;border-radius:99px;padding:6px 16px;font-size:16px;margin-bottom:18px}
+ul{padding-right:24px;margin:0}
+li{font-size:23px;line-height:1.8;color:#cfdcd8}
+li b{color:#fff}
+.num{font-family:'Space Grotesk',sans-serif;color:#18e3a4}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.card{border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:20px;background:rgba(12,22,32,.6)}
+.card h3{margin:0 0 8px;font-size:22px;color:#18e3a4}
+.card p{font-size:16px;margin:0}
+.big{font-family:'Space Grotesk',sans-serif;font-size:44px;color:#18e3a4;line-height:1}
+.foot{position:absolute;bottom:28px;right:76px;left:76px;display:flex;justify-content:space-between;font-size:15px;color:#7d9490;border-top:1px solid rgba(255,255,255,.08);padding-top:12px}
+.cover{display:flex;flex-direction:column;justify-content:center}
+.cover h1{font-size:72px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:19px}
+th,td{border-bottom:1px solid rgba(255,255,255,.1);padding:10px;text-align:right}
+th{color:#18e3a4;font-weight:500}
+</style></head><body>
+
+<section class="slide cover">
+  <span class="tag">هاكثون ملتقى صنّاع المستقبل الرقمي 2026</span>
+  <h1>دوّرها</h1>
+  <p style="font-size:28px;color:#eef7f3">منصة مصرية تحوّل المخلفات إلى قيمة… في أربع خطوات</p>
+  <p style="font-size:20px;margin-top:26px">تطوير: احمد عصام محمد توفيق حسن</p>
+</section>
+
+<section class="slide">
+  <h2>المشكلة</h2>
+  <ul>
+    <li>المواطن عنده مخلفات <b>قيمتها فلوس</b>، ومش عارف نوعها ولا سعرها ولا مين بيشتريها.</li>
+    <li>المركز مستعد يشتري، ومش لاقي المادة <b>مفروزة</b> ولا واصل لصاحبها.</li>
+    <li>النتيجة: مواد قابلة لإعادة التدوير بتترمي، وفرص دخل بتضيع.</li>
+  </ul>
+  <div class="grid">
+    <div class="card"><h3>130</h3><p>مركز شراء مسجّل في 26 محافظة</p></div>
+    <div class="card"><h3>27</h3><p>سعر خردة موثّق بمصدره</p></div>
+    <div class="card"><h3>90.6%</h3><p>دقة تصنيف الصور (قياس مستقل)</p></div>
+  </div>
+  <div class="foot"><span>دوّرها</span><span>2</span></div>
+</section>
+
+<section class="slide">
+  <h2>الحل: أربع خطوات</h2>
+  <ul>
+    <li><b>صوّر</b> — الموديل يحدد النوع من 6 أنواع ويقيس ثقته.</li>
+    <li><b>اعرف القيمة</b> — حاسبة على 27 سعراً بالجنيه.</li>
+    <li><b>لاقي مركز</b> — خريطة 130 مركزاً بفلترة بالمحافظة والنوع والمسافة.</li>
+    <li><b>استلم من البيت</b> — طلب استلام برقم مرجعي، ومتجر للمواد المفروزة للورش.</li>
+  </ul>
+  <div class="foot"><span>دوّرها</span><span>3</span></div>
+</section>
+
+<section class="slide">
+  <h2>الذكاء الاصطناعي داخل المنتج</h2>
+  <p>موديل تصنيف صور يعمل <b>داخل متصفح المستخدم</b> عبر ONNX Runtime Web — الصورة لا تُرفع لأي سيرفر.</p>
+  <table>
+    <tr><th>النوع</th><th>الاستدعاء</th><th>الدقة</th></tr>
+    <tr><td>ورق</td><td class="num">95.4%</td><td class="num">92.7%</td></tr>
+    <tr><td>زجاج</td><td class="num">91.2%</td><td class="num">89.3%</td></tr>
+    <tr><td>كرتون</td><td class="num">90.9%</td><td class="num">90.5%</td></tr>
+    <tr><td>معدن</td><td class="num">88.7%</td><td class="num">81.6%</td></tr>
+    <tr><td>بلاستيك</td><td class="num">84.1%</td><td class="num">78.2%</td></tr>
+  </table>
+  <p style="margin-top:16px;font-size:19px">قياس على 3,997 صورة اختبار مستقلة · حد «مش متأكد» 0.60 بعد معايرة · زر تصحيح يدوي</p>
+  <div class="foot"><span>دوّرها</span><span>4</span></div>
+</section>
+
+<section class="slide">
+  <h2>البرامج المطلوبة… مستخدمة فعلاً</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="card"><h3>Website</h3><p>12 صفحة عربية RTL على Vercel، بدون قوالب، موبايل أولاً.</p></div>
+    <div class="card"><h3>Odoo</h3><p>النظام الخلفي للطلبات والمخزون والاعتماد، بمفاتيح على السيرفر.</p></div>
+    <div class="card"><h3>Felo</h3><p>توليد صفحات المحتوى التوعوي ثم تحريرها ودمجها في هوية الموقع.</p></div>
+  </div>
+  <p style="margin-top:22px">كل الأدوات على خطط مجانية — لا تكلفة استضافة ولا اشتراكات.</p>
+  <div class="foot"><span>دوّرها</span><span>5</span></div>
+</section>
+
+<section class="slide">
+  <h2>الدفع والأمان</h2>
+  <ul>
+    <li>تحويل حقيقي على <b class="num">01203151804</b> (فودافون كاش / إنستاباي).</li>
+    <li>رقم العملية <b>إجباري</b>، والطلب «بانتظار التأكيد» لحد المطابقة.</li>
+    <li>لوحة إدارة محمية على السيرفر بكلمة مرور في متغيرات البيئة.</li>
+    <li>لا بطاقات، لا مفاتيح في الواجهة، ولا رفع لصور المستخدمين.</li>
+  </ul>
+  <div class="foot"><span>دوّرها</span><span>6</span></div>
+</section>
+
+<section class="slide">
+  <h2>الأثر والاستدامة</h2>
+  <ul>
+    <li>دورة دخل: المواطن يبيع ← المنصة تفرز ← الورش تشتري ← عائد يغطي الدفع والنقل.</li>
+    <li>أثر بيئي بنطاقات تقديرية معلنة، مش أرقام مخترعة.</li>
+    <li>توسع مرحلي: محافظة واحدة أولاً، ثم شراكات مراكز ومخزون مربوط.</li>
+  </ul>
+  <div class="foot"><span>دوّرها</span><span>7</span></div>
+</section>
+
+<section class="slide">
+  <h2>ما نعرفه عن حدودنا</h2>
+  <ul>
+    <li>90.62% مش 100% — فيه «مش متأكد» وزر تصحيح.</li>
+    <li>الأسعار مرجعية بتاريخ تحديثها.</li>
+    <li>التحقق من التحويل يدوي لأن البوابة مدفوعة.</li>
+    <li>أضعف الأنواع: البلاستيك والمعدن.</li>
+  </ul>
+  <p style="margin-top:20px">الشفافية دي جزء من العرض، مش اعتراف متأخر.</p>
+  <div class="foot"><span>دوّرها</span><span>8</span></div>
+</section>
+
+<section class="slide cover">
+  <h2 style="color:#18e3a4">جرّبها الآن</h2>
+  <p style="font-size:26px">dawwarha-platform.vercel.app</p>
+  <p style="font-size:20px;margin-top:20px">تطوير: احمد عصام محمد توفيق حسن — هاكثون ملتقى صنّاع المستقبل الرقمي 2026</p>
+</section>
+</body></html>
