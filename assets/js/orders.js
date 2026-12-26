@@ -159,7 +159,7 @@ async function loadServerOrders(pass){
   }catch(e){ return false; }
 }
 function adminInit(){
-  const gate=document.getElementById('gate'), panel=document.getElementById('panel');
+  const gate=document.getElementById('gate')||document.getElementById('gate-form'), panel=document.getElementById('panel');
   document.getElementById('gate-form').addEventListener('submit',async e=>{
     e.preventDefault();
     const pass=document.getElementById('pass').value;
