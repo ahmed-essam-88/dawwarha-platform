@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الأثر والاستدامة — دوّرها</title>
+<meta name="description" content="كيف نحسب الأثر: وزن المخلفات المسجّل، القيمة العائدة للمواطن، وتقدير الانبعاثات المتجنبة — بمنهجية وحدود مكتوبة.">
+<link rel="stylesheet" href="assets/css/main.css"></head>
+<body><main>
+  <section class="page-hero"><span class="glow"></span><div class="wrap">
+    <p class="crumb"><a href="index.html">الرئيسية</a> / الأثر</p>
+    <h1>الأثر… بأرقام نقدر ندافع عنها</h1>
+    <p class="lead">الفرق بين مشروع بيقول «بنحمي البيئة» ومشروع بيقول «كل كيلو بلاستيك بيفرز معناه كذا» هو المنهجية. الصفحة دي فيها الحساب، وحدوده، ومن فين جت المعاملات.</p>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="stat-band" style="grid-template-columns:repeat(3,1fr)">
+      <div><b class="num" data-count="130">130</b><span>مركز في الشبكة</span></div>
+      <div><b class="num" data-count="26">26</b><span>محافظة</span></div>
+      <div><b class="num" data-count="27">27</b><span>صنف مسعّر</span></div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap split" style="align-items:start">
+    <div class="card">
+      <h3 style="margin:0 0 14px">احسب أثرك التقديري</h3>
+      <div class="form-row">
+        <div class="field"><label for="w-plastic">بلاستيك (كجم)</label><input id="w-plastic" type="number" min="0" value="10"></div>
+        <div class="field"><label for="w-paper">ورق وكرتون (كجم)</label><input id="w-paper" type="number" min="0" value="20"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="w-metal">معدن (كجم)</label><input id="w-metal" type="number" min="0" value="5"></div>
+        <div class="field"><label for="w-glass">زجاج (كجم)</label><input id="w-glass" type="number" min="0" value="10"></div>
+      </div>
+      <button class="btn btn-primary" id="calc-impact" style="width:100%">احسب</button>
+      <div id="impact-out" style="margin-top:18px"></div>
+    </div>
+    <div>
+      <div class="card">
+        <h3 style="margin:0 0 10px">المنهجية</h3>
+        <p class="note" style="margin:0 0 10px">لكل مادة نطاق تقديري للانبعاثات المتجنبة لكل كيلو، مبني على معاملات منشورة ومستخدمة في تقارير إعادة التدوير. الأرقام بتتغير حسب مصدر الكهرباء وطريقة التصنيع، وعلشان كده بنعرض نطاق مش رقم واحد.</p>
+        <table>
+          <thead><tr><th>المادة</th><th>كجم CO₂ متجنبة / كجم</th></tr></thead>
+          <tbody>
+            <tr><td>ألومنيوم</td><td class="num">6 – 9</td></tr>
+            <tr><td>بلاستيك</td><td class="num">1 – 2.5</td></tr>
+            <tr><td>ورق وكرتون</td><td class="num">0.8 – 1.6</td></tr>
+            <tr><td>زجاج</td><td class="num">0.3 – 0.8</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:10px">القيمة المالية بتتحسب من قائمة الأسعار الموثّقة، مش من تقديرات.</p>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <h3 style="margin:0 0 10px">حدود لازم تتقال</h3>
+        <ul style="padding-inline-start:18px;font-size:.94rem;color:#c8d6d2">
+          <li>الأرقام دي «مخلفات مسجّلة» مش «مخلفات أُعيد تدويرها فعلاً» — لحد ما المركز يأكد الاستلام.</li>
+          <li>مفيش أثر بيُحسب من غير وزن حقيقي؛ الوزن التقديري بيتعلّم كتقديري.</li>
+          <li>معاملات الانبعاثات بتختلف بين المصادر، وعشان كده بنستخدم نطاق ونذكر إنه تقديري.</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+</main>
+<script src="assets/js/app.js"></script>
+<script>
+const F={plastic:[1,2.5],paper:[0.8,1.6],metal:[6,9],glass:[0.3,0.8]};
+document.getElementById('calc-impact').addEventListener('click',()=>{
+  let lo=0,hi=0,w=0;
+  for(const k in F){
+    const v=parseFloat(document.getElementById('w-'+k).value)||0;
+    w+=v; lo+=v*F[k][0]; hi+=v*F[k][1];
+  }
+  document.getElementById('impact-out').innerHTML=`
+    <div class="hr" style="margin:0 0 14px"></div>
+    <p class="note" style="margin:0 0 6px">إجمالي الوزن المسجّل</p>
+    <h3 style="margin:0 0 12px"><span class="num">${w}</span> كجم</h3>
+    <p class="note" style="margin:0 0 6px">انبعاثات متجنبة (تقديري)</p>
+    <h3 style="margin:0"><span class="num">${lo.toFixed(1)} – ${hi.toFixed(1)}</span> كجم CO₂</h3>
+    <p class="note" style="margin-top:10px">تقدير بمعاملات منشورة؛ مش قياس مخبري.</p>`;
+});
+</script>
+</body></html>

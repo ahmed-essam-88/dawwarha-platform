@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خريطة المراكز — دوّرها</title>
+<meta name="description" content="130 مركز شراء وإعادة تدوير مخلفات في 26 محافظة مصرية، على خريطة، بفلترة بالمحافظة والنوع والمسافة.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <span class="glow"></span>
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">الرئيسية</a> / خريطة المراكز</p>
+      <h1>130 مركز في 26 محافظة… على خريطة واحدة</h1>
+      <p class="lead">كل مركز في القائمة بإحداثياته وأنواعه المقبولة. فلتر بمحافظتك أو بنوع المخلف، أو خلّينا نرتّبهم بالأقرب لمكانك.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="card" style="margin-bottom:18px">
+        <div class="form-row">
+          <div><label for="f-gov">المحافظة</label><select id="f-gov"></select></div>
+          <div><label for="f-q">بحث بالاسم أو العنوان</label><input id="f-q" placeholder="مثال: الإسكندرية، بلاستيك…"></div>
+        </div>
+        <div style="margin-top:14px">
+          <label>النوع المقبول</label>
+          <div class="chips" id="f-mat">
+            <span class="chip on" data-m="">الكل</span>
+            <span class="chip" data-m="plastic">بلاستيك</span>
+            <span class="chip" data-m="paper">ورق وكرتون</span>
+            <span class="chip" data-m="glass">زجاج</span>
+            <span class="chip" data-m="metal">معدن</span>
+            <span class="chip" data-m="e-waste">إلكترونيات</span>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:16px">
+          <button class="btn btn-primary" id="near">رتّب بالأقرب لمكاني</button>
+          <span class="muted">النتائج: <b class="num" id="count">…</b> مركز</span>
+        </div>
+      </div>
+
+      <div class="split" style="align-items:start">
+        <div id="map"></div>
+        <div class="center-list" id="list"></div>
+      </div>
+      <p class="note" style="margin-top:14px">البيانات مجموعة من صفحات المراكز نفسها ومصادرها مذكورة في ملف البيانات. اتصل بالمركز قبل ما تروح — الأنواع المقبولة والمواعيد بتتغير.</p>
+    </div>
+  </section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/centers.js"></script>
+</body>
+</html>

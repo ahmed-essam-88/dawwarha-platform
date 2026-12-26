@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة العائد — دوّرها</title>
+<meta name="description" content="احسب قيمة مخلفاتك بالجنيه: 27 صنفاً بأسعار موثّقة بمصادرها وتاريخ تحديثها، مع أقل وأعلى سعر في السوق.">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <span class="glow"></span>
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">الرئيسية</a> / حاسبة العائد</p>
+      <h1>حاجتك وزنها كام… وقيمتها كام؟</h1>
+      <p class="lead">اكتب الوزن بالكيلو جنب كل صنف، والحاسبة تجمع لك الرقم من <b class="num" id="src-count">27</b> سعراً موثّقاً. الأسعار مرجعية لتاريخ <span id="updated">—</span>، وكل سعر في الجدول مذكور بمصدره تحت.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="split" style="align-items:start">
+        <div class="card" style="overflow:auto">
+          <table>
+            <thead><tr><th>الصنف</th><th>سعر الكيلو (ج.م)</th><th>وزنك (كجم)</th><th>القيمة (ج.م)</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div>
+          <div class="card" style="border-color:rgba(24,227,164,.4)">
+            <p class="kicker">الإجمالي التقديري</p>
+            <h2 style="margin:8px 0 4px"><span class="num" id="total">0</span> <span style="font-size:.5em">ج.م</span></h2>
+            <p class="note" style="margin:0">حتى <span class="num" id="total-max">0</span> ج.م لو بعت بأعلى سعر في السوق لكل صنف.</p>
+            <div class="hr"></div>
+            <p class="note" style="margin:0">الحساب بيستخدم متوسط أقل وأعلى سعر مسجّل لكل صنف. السعر النهائي بيتحدد في المركز حسب النظافة والفرز والكمية.</p>
+            <div class="btn-row" style="margin-top:18px">
+              <a class="btn btn-primary" href="pickup.html">اطلب استلام بالوزن ده</a>
+              <a class="btn btn-ghost" href="centers.html">شوف المراكز</a>
+            </div>
+          </div>
+          <div class="card" style="margin-top:18px">
+            <h3 style="margin:0 0 10px">ليه السعر بيختلف؟</h3>
+            <ul style="padding-inline-start:18px;font-size:.92rem;color:#c8d6d2">
+              <li>النظافة: المادة المغسولة بتاخد أعلى سعر.</li>
+              <li>الفرز: الكيس المخلوط بيتباع أرخص من المفصول.</li>
+              <li>الكمية: الكميات الكبيرة بتفتح تفاوض أحسن.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow">المصادر</p><h2>كل سعر… ومصدره</h2></div></div>
+      <div class="card" style="overflow:auto">
+        <table>
+          <thead><tr><th>الصنف</th><th>السعر</th><th>تاريخ التحديث</th><th>المصدر</th></tr></thead>
+          <tbody id="sources"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/calculator.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async ()=>{
+  const p=await (await fetch('assets/data/prices.json')).json();
+  document.getElementById('sources').innerHTML=p.map(x=>`<tr>
+    <td>${x.item_ar}</td><td class="num">${x.min}–${x.max}</td><td class="num">${x.updated}</td>
+    <td>${x.source_url?`<a class="link-arrow" target="_blank" rel="noopener" href="${x.source_url}">${x.source_ar||x.source}</a>`:(x.source_ar||x.source||'—')}</td></tr>`).join('');
+});
+</script>
+</body>
+</html>

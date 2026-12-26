@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المصنّف الذكي — دوّرها</title>
+<meta name="description" content="صوّر أي مخلف واعرف نوعه وقيمته التقديرية. الموديل يعمل داخل متصفحك بدقة مقاسة 90.6% على 6 أنواع، وصورتك لا تُرفع لأي سيرفر.">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <span class="glow"></span>
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">الرئيسية</a> / المصنّف الذكي</p>
+      <h1>صوّرها… واعرف نوعها وقيمتها</h1>
+      <p class="lead">موديل تصنيف ب6 أنواع بيشتغل جوه متصفحك. الصورة مش بتترفع لأي مكان، ومفيش حساب ولا تسجيل. الدقة المقاسة 90.6% على 3997 صورة حقيقية ما شافهاش في التدريب.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="split" style="align-items:start">
+        <div class="card">
+          <div class="drop" id="preview-wrap">
+            <input type="file" id="file" accept="image/*" capture="environment" aria-label="اختر صورة">
+            <p style="margin:0 0 6px;font-weight:500">اضغط لاختيار صورة أو التصوير بالكاميرا</p>
+            <p class="note" style="margin:0">JPG أو PNG — بتفضل صورة واضحة لقطعة واحدة</p>
+          </div>
+          <img id="preview" alt="الصورة المختارة" style="display:none;margin-top:16px;border-radius:16px;max-height:320px;width:auto">
+          <p class="note" id="model-status" style="margin-top:14px">بيجهّز الموديل…</p>
+          <div class="field" style="margin-top:18px">
+            <label for="manual">مش مقتنع بالنتيجة؟ اختار النوع بنفسك</label>
+            <select id="manual">
+              <option value="">— اختيار يدوي —</option>
+              <option value="plastic">بلاستيك</option>
+              <option value="paper">ورق</option>
+              <option value="cardboard">كرتون</option>
+              <option value="metal">معدن</option>
+              <option value="glass">زجاج</option>
+              <option value="trash">غير قابل للتدوير</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <div id="verdict" class="card" style="display:none;border-color:rgba(24,227,164,.4)"></div>
+          <div class="card" style="margin-top:18px">
+            <h3 style="margin:0 0 14px">احتمال كل نوع</h3>
+            <div class="result-bars" id="bars"></div>
+            <p class="note" style="margin:14px 0 0">لو أعلى احتمال أقل من 60%، التطبيق بيقول «مش متأكد» ويقترح زاوية أحسن. ده اختيار مقصود: تخمين غلط بيضيّع وقتك وفلوسك.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow">شفافية الموديل</p><h2>الأرقام، وأين يغلط</h2></div></div>
+      <div class="grid g2">
+        <div class="card">
+          <h3 style="margin:0 0 12px">قياس حقيقي</h3>
+          <table>
+            <tr><th>النوع</th><th>الاستدعاء (Recall)</th><th>الدقة (Precision)</th></tr>
+            <tr><td>ورق</td><td class="num">95.4%</td><td class="num">92.7%</td></tr>
+            <tr><td>زجاج</td><td class="num">91.2%</td><td class="num">89.3%</td></tr>
+            <tr><td>كرتون</td><td class="num">90.9%</td><td class="num">90.5%</td></tr>
+            <tr><td>غير قابل للتدوير</td><td class="num">89.6%</td><td class="num">87.8%</td></tr>
+            <tr><td>معدن</td><td class="num">88.7%</td><td class="num">81.6%</td></tr>
+            <tr><td>بلاستيك</td><td class="num">84.1%</td><td class="num">78.2%</td></tr>
+          </table>
+          <p class="note" style="margin-top:12px">القياس على 3997 صورة اختبار مستقلة. الإجمالي 90.62%، ومتوسط F1 للأنواع 0.891.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 12px">حدود لازم تعرفها</h3>
+          <ul style="padding-inline-start:18px;color:#c8d6d2;font-size:.94rem">
+            <li>أضعف نوعين: البلاستيك (بيتلخبط مع الورق والزجاج) والمعدن (العلبة مقابل الإزازة).</li>
+            <li>الصور الاستوديو بخلفية بيضا بتقلل الدقة — صوّر على سطح غامق وبتفاصيل.</li>
+            <li>القطعة الواحدة أفضل من كومة؛ الكادر المزدحم بيشتت الموديل.</li>
+            <li>النتيجة إرشادية ومش بديل عن تأكيد المركز نفسه قبل البيع.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.0/dist/ort.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/classify.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة الإدارة — دوّرها</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/css/main.css"></head>
+<body><main>
+  <section class="page-hero"><span class="glow"></span><div class="wrap">
+    <p class="crumb"><a href="index.html">الرئيسية</a> / لوحة الإدارة</p>
+    <h1>لوحة الإدارة</h1>
+    <p class="lead">اعتماد التحويلات وإلغاء الطلبات اللي مش لاقيين تحويلها. كل قرار بيتسجل بالوقت والرقم المرجعي.</p>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap">
+    <form class="card" id="gate-form" style="max-width:460px">
+      <label for="pass">كلمة مرور الإدارة</label>
+      <input id="pass" type="password" required autocomplete="current-password">
+      <button class="btn btn-primary" style="width:100%;margin-top:14px">دخول</button>
+      <p class="note" style="margin-top:12px">اللوحة محمية على السيرفر: كلمة المرور متخزنة في متغيرات البيئة، ومفيش أي بيانات عملاء بتظهر قبل الدخول.</p>
+    </form>
+    <div id="panel" style="display:none">
+      <div class="card" style="overflow:auto">
+        <h3 style="margin:0 0 12px">الطلبات</h3>
+        <table><thead><tr><th>المرجع</th><th>النوع</th><th>العميل</th><th>القيمة</th><th>رقم العملية</th><th>الحالة</th></tr></thead>
+        <tbody id="a-table"></tbody></table>
+      </div>
+    </div>
+  </div></section>
+</main>
+<script src="assets/js/app.js"></script><script src="assets/js/orders.js"></script></body></html>

@@ -1,0 +1,7 @@
+{
+  "name": "dawwarha",
+  "version": "1.0.0",
+  "private": true,
+  "description": "دوّرها — منصة مصرية للمخلفات القابلة لإعادة التدوير",
+  "engines": { "node": ">=18" }
+}

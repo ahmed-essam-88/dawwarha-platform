@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طلب استلام منزلي — دوّرها</title>
+<meta name="description" content="اطلب استلام مخلفاتك من البيت: الحي، النافذة الزمنية، الوزن التقديري، ورقم مرجعي فوري.">
+<link rel="stylesheet" href="assets/css/main.css"></head>
+<body><main>
+  <section class="page-hero"><span class="glow"></span><div class="wrap">
+    <p class="crumb"><a href="index.html">الرئيسية</a> / طلب استلام</p>
+    <h1>مش قادر تنزل؟ نيجي إحنا</h1>
+    <p class="lead">اختار الحي والنافذة الزمنية اللي تناسبك، واحنا نرتّب الاستلام مع أقرب مركز. الاستلام مجاني لو الوزن التقديري فوق الحد اللي بيغطي المشوار.</p>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap split" style="align-items:start">
+    <form class="card" id="pickup-form">
+      <div class="form-row">
+        <div class="field"><label for="name">الاسم</label><input id="name" name="name" required></div>
+        <div class="field"><label for="phone">الموبايل</label><input id="phone" name="phone" required inputmode="tel" pattern="01[0-9]{9}"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="area">المحافظة والحي</label><input id="area" name="area" required placeholder="مثال: الإسكندرية، سموحة"></div>
+        <div class="field"><label for="weight">الوزن التقديري (كجم)</label><input id="weight" name="weight" type="number" min="5" step="1" value="20" required></div>
+      </div>
+      <div class="field"><label for="address">العنوان بالتفصيل</label><input id="address" name="address" required placeholder="شارع، رقم العقار، الدور"></div>
+      <div class="field"><label for="window">النافذة الزمنية</label>
+        <select id="window" name="window"><option>9 ص – 12 م</option><option>12 م – 3 م</option><option>3 م – 6 م</option><option>6 م – 9 م</option></select></div>
+      <div class="field"><label for="notes">ملاحظات (اختياري)</label><textarea id="notes" name="notes" rows="3" placeholder="نوع المخلفات، دور بالعقار، أي حاجة تساعد المندوب"></textarea></div>
+      <button class="btn btn-primary" style="width:100%">سجّل الطلب وخُد رقم مرجعي</button>
+      <p class="note" style="margin-top:12px">الاستلام بيتأكد بتليفون قبل الميعاد. لو الوزن أقل من الحد، بنبلّغك بالتكلفة قبل ما نيجي.</p>
+    </form>
+    <div>
+      <div class="card">
+        <h3 style="margin:0 0 12px">قبل ما تطلب</h3>
+        <ul style="padding-inline-start:18px;font-size:.94rem;color:#c8d6d2">
+          <li>افصل الأنواع في أكياس منفصلة — السعر بيزيد لما تكون مفروزة.</li>
+          <li>اشطف البلاستيك والزجاج وشيل الأغطية.</li>
+          <li>الوزن التقديري مش نهائي؛ المندوب بيوزن في المكان.</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <h3 style="margin:0 0 8px">بتشتري مش بتبيع؟</h3>
+        <p class="note" style="margin:0 0 12px">لو عندك ورشة أو مصنع وعايز مواد مفروزة بكميات، اطلب من السوق.</p>
+        <a class="btn btn-ghost" href="shop.html">سوق المواد</a>
+      </div>
+    </div>
+  </div></section>
+</main>
+<script src="assets/js/app.js"></script><script src="assets/js/orders.js"></script></body></html>

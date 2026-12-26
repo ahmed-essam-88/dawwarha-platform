@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إتمام الطلب — دوّرها</title>
+<meta name="description" content="إتمام طلب المواد: تحويل فودافون كاش أو إنستاباي مع رقم عملية إجباري، وتأكيد من لوحة الإدارة.">
+<link rel="stylesheet" href="assets/css/main.css"></head>
+<body><main>
+  <section class="page-hero"><span class="glow"></span><div class="wrap">
+    <p class="crumb"><a href="shop.html">سوق المواد</a> / إتمام الطلب</p>
+    <h1>خطوة واحدة… وبعدها التحويل</h1>
+    <p class="lead">اكتب بياناتك ورقم عملية التحويل. الطلب بيتسجل برقم مرجعي، ويفضل «بانتظار التأكيد» لحد ما نطابق التحويل يدوياً — عشان محدش يخسر فلوسه.</p>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap split" style="align-items:start">
+    <div>
+      <div class="card" id="checkout-empty" style="display:none"><p>السلة فاضية. <a class="link-arrow" href="shop.html">ارجع للسوق</a></p></div>
+      <form class="card" id="form">
+        <h3 style="margin:0 0 14px">بيانات الاستلام</h3>
+        <div class="form-row">
+          <div class="field"><label for="name">الاسم</label><input id="name" name="name" required placeholder="اسمك الكامل"></div>
+          <div class="field"><label for="phone">الموبايل</label><input id="phone" name="phone" required inputmode="tel" placeholder="01xxxxxxxxx" pattern="01[0-9]{9}"></div>
+        </div>
+        <div class="field"><label for="address">العنوان</label><input id="address" name="address" required placeholder="المحافظة، الحي، الشارع، رقم العقار"></div>
+        <div class="hr"></div>
+        <h3 style="margin:0 0 10px">التحويل</h3>
+        <p class="note" style="margin:0 0 14px">حوّل المبلغ على <b class="num" id="pay-number">01203151804</b> (فودافون كاش / إنستاباي)، وبعدها اكتب رقم العملية زي ما ظهر في رسالة التحويل.</p>
+        <div class="form-row">
+          <div class="field"><label for="method">طريقة التحويل</label>
+            <select id="method" name="method"><option>فودافون كاش</option><option>إنستاباي</option></select></div>
+          <div class="field"><label for="txn">رقم العملية (إجباري)</label><input id="txn" name="txn" required inputmode="numeric" placeholder="مثال: 748392015"></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%">تأكيد الطلب وإصدار رقم مرجعي</button>
+        <p class="note" style="margin-top:12px">بالضغط على الزرار بتوافق إننا نراجع التحويل ونكلمك على الرقم اللي كتبته.</p>
+      </form>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 12px">ملخص الطلب</h3>
+      <table><tbody id="sum"></tbody></table>
+      <p class="note" style="margin-top:12px">الأسعار بالكيلو، والتوصيل بيتحدد بعد تأكيد الكمية والعنوان.</p>
+    </div>
+  </div></section>
+</main>
+<script src="assets/js/app.js"></script><script src="assets/js/orders.js"></script></body></html>

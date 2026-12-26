@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دوّرها — منصة مصرية تحوّل المخلفات إلى قيمة</title>
+<meta name="description" content="دوّرها: منصة مصرية تربط البيت بأقرب مركز شراء مخلفات في 26 محافظة، تصنّف صورتك بدقة 90.6%، تحسب قيمتها بالجنيه، وتطلب استلام من المنزل. مشروع احمد عصام محمد توفيق حسن.">
+<meta property="og:title" content="دوّرها — منصة مصرية تحوّل المخلفات إلى قيمة">
+<meta property="og:description" content="130 مركزاً في 26 محافظة، 27 سعراً حقيقياً، ومصنّف صور بدقة 90.6% — كل شيء يعمل فعلاً.">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2318e3a4'/%3E%3Cpath d='M19 11a7 7 0 1 0-2 5.6' stroke='%2304120d' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="badge">هاكثون ملتقى صنّاع المستقبل الرقمي · 2026</span>
+        <h1 style="margin-top:18px">كل حاجة عندك<br><span class="grad">ليها سعر… لو عرفت توديها فين</span></h1>
+        <p class="lead">«دوّرها» منصة مصرية بتقولك حاجتك نوعها إيه من صورة واحدة، وقيمتها كام بالجنيه، وأقرب مركز في محافظتك بيشتريها، وتوصلك لحد الباب لو مش قادر تنزل.</p>
+        <div class="btn-row" style="margin-top:26px">
+          <a class="btn btn-primary" href="classify.html">افحص صورة دلوقتي <span aria-hidden="true">←</span></a>
+          <a class="btn btn-ghost" href="centers.html">شوف المراكز القريبة</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><b class="num" data-count="130">130</b><span>مركز شراء موثّق</span></div>
+          <div class="hstat"><b class="num" data-count="26">26</b><span>محافظة مغطّاة</span></div>
+          <div class="hstat"><b class="num" data-count="27">27</b><span>سعر خردة موثّق</span></div>
+          <div class="hstat"><b class="num" data-count="90.6" data-dec="1">90.6</b><span>% دقة التصنيف</span></div>
+        </div>
+      </div>
+      <div class="orb" data-tilt>
+        <div class="orb-core"></div>
+        <span class="orb-label">صورة واحدة → نوع → سعر → مركز</span>
+      </div>
+    </div>
+    <div class="scroll-cue"><span>انزل</span><i></i></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" data-src="prices"></div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">المشكلة</p>
+          <h2>الزبالة عندنا مش زبالة… هي فلوس ضايعة في الشارع</h2>
+        </div>
+        <p class="lead" style="max-width:42ch">المواطن عنده مخلفات قابلة للبيع، بس مش عارف نوعها ولا سعرها ولا مين بيشتريها، فيرميها. والمركز مستعد يشتري، بس مش عارف يوصل لصاحبها. «دوّرها» بتقفل الفجوة دي في أربع خطوات.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div><h3>صوّر</h3><p class="muted" style="margin:6px 0 0">افتح الكاميرا وصوّر القطعة. المصنّف بيحدد نوعها من 6 أنواع وبيقيس ثقته في القراءة.</p></div></div>
+        <div class="step reveal d1"><div><h3>اعرف قيمتها</h3><p class="muted" style="margin:6px 0 0">الحاسبة بتحوّل الوزن لسعر بالجنيه من قائمة 27 سعراً موثّقة بمصادرها وتاريخ تحديثها.</p></div></div>
+        <div class="step reveal d2"><div><h3>لاقي مركز</h3><p class="muted" style="margin:6px 0 0">خريطة 130 مركزاً في 26 محافظة، بفلترة بالمحافظة والنوع والمسافة من مكانك.</p></div></div>
+        <div class="step reveal d3"><div><h3>استلم من البيت</h3><p class="muted" style="margin:6px 0 0">مش قادر تنزل؟ ابعت طلب استلام، وخُد رقم مرجعي تتابع بيه الحالة لحد ما يتم.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow">الأدوات</p><h2>ست أدوات شغّالة، مش صفحات تعريفية</h2></div>
+        <a class="link-arrow" href="classify.html">ابدأ بالمصنّف <span aria-hidden="true">←</span></a></div>
+      <div class="grid g3">
+        <a class="card reveal" href="classify.html"><span class="kicker">01</span><h3 style="margin:10px 0 8px">المصنّف الذكي</h3>
+          <p class="muted">موديل يعمل داخل متصفحك على 6 أنواع مخلفات بدقة مقاسة 90.6%، بدون رفع صورتك لأي سيرفر.</p>
+          <span class="link-arrow">افحص صورة ←</span></a>
+        <a class="card reveal d1" href="centers.html"><span class="kicker">02</span><h3 style="margin:10px 0 8px">خريطة المراكز</h3>
+          <p class="muted">130 مركزاً حقيقياً بإحداثياته وأنواعه المقبولة، بحث وفلترة وترتيب بالمسافة.</p>
+          <span class="link-arrow">افتح الخريطة ←</span></a>
+        <a class="card reveal d2" href="calculator.html"><span class="kicker">03</span><h3 style="margin:10px 0 8px">حاسبة العائد</h3>
+          <p class="muted">أوزانك × 27 سعراً = رقم بالجنيه، مع أقل وأعلى سعر للسوق لكل صنف.</p>
+          <span class="link-arrow">احسب مكسبك ←</span></a>
+        <a class="card reveal" href="pickup.html"><span class="kicker">04</span><h3 style="margin:10px 0 8px">طلب استلام</h3>
+          <p class="muted">نموذج جدولة بالحي والنافذة الزمنية والوزن التقديري، ورقم مرجعي فوري.</p>
+          <span class="link-arrow">اطلب استلام ←</span></a>
+        <a class="card reveal d1" href="shop.html"><span class="kicker">05</span><h3 style="margin:10px 0 8px">المتجر البيئي</h3>
+          <p class="muted">منتجات معاد تدويرها بأسعار ومخزون حقيقي، ودفع تحويل فودافون كاش أو إنستاباي.</p>
+          <span class="link-arrow">اتفرج على المتجر ←</span></a>
+        <a class="card reveal d2" href="impact.html"><span class="kicker">06</span><h3 style="margin:10px 0 8px">الأثر والاستدامة</h3>
+          <p class="muted">منهجية حساب واضحة لما تسجّله من مخلفات، وحدود الأرقام مكتوبة مش مخفية.</p>
+          <span class="link-arrow">شوف الأثر ←</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="card reveal" style="padding:clamp(26px,4vw,54px);background:
+        radial-gradient(700px 300px at 15% 0%,rgba(24,227,164,.18),transparent 65%),linear-gradient(160deg,#0a1520,#060b11)">
+        <div class="split">
+          <div>
+            <p class="eyebrow">جرّبها دلوقتي</p>
+            <h2>صوّر أي حاجة في إيدك واعرف قيمتها</h2>
+            <p class="lead">الموديل بيشتغل على جهازك: الصورة مش بتترفع لأي مكان. ولو مش متأكد، بيقولك مش متأكد ويقترح تصوّر إزاي أحسن — بدل ما يخمّن غلط.</p>
+            <div class="btn-row" style="margin-top:22px">
+              <a class="btn btn-primary" href="classify.html">افتح المصنّف</a>
+              <a class="btn btn-ghost" href="guide.html">دليل الفرز</a>
+            </div>
+          </div>
+          <div class="stat-band" style="grid-template-columns:1fr 1fr">
+            <div><b class="num" data-count="6">6</b><span>أنواع يتعرّف عليها</span></div>
+            <div><b class="num" data-count="0.60" data-dec="2">0.60</b><span>حد «مش متأكد» مُعاير</span></div>
+            <div><b class="num" data-count="3997">3997</b><span>صورة اختبار مستقلة</span></div>
+            <div><b class="num" data-count="22225">22225</b><span>صورة تدريب بعد التنقية</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">الفريق والتوثيق</p>
+        <h2>مشروع فريق، بتوثيق كامل</h2>
+        <p class="lead">الهاكثون بيقيّم العمل الجماعي والعرض والتوثيق. في صفحة المشروع: الأدوار، مصادر كل رقم، حدود الدقة، وخطة التوسع.</p>
+        <div class="btn-row" style="margin-top:20px">
+          <a class="btn btn-ghost" href="about.html">عن المشروع والفريق</a>
+          <a class="btn btn-ghost" href="about.html#docs">التوثيق</a>
+        </div>
+      </div>
+      <div class="card">
+        <p class="kicker">مطوّر المشروع</p>
+        <h3 style="margin:8px 0 4px;font-size:clamp(1.2rem,2.4vw,1.6rem)">احمد عصام محمد توفيق حسن</h3>
+        <p class="muted" style="margin:0">بناء المنصة، البيانات، وموديل التصنيف</p>
+        <div class="hr" style="margin:22px 0"></div>
+        <p class="note">المنصة عربية أولاً، تعمل على الموبايل قبل الديسكتوب، وكل أرقامها في الصفحات قابلة للتتبع لمصدرها.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
