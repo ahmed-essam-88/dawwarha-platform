@@ -5,7 +5,8 @@ module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
   const pass = (req.body || {}).pass || '';
   const expected = process.env.ADMIN_PASS || '';
-  if (!expected || pass !== expected) return res.status(401).json({ ok: false });
+  if (!expected) return res.status(500).json({ ok: false, error: 'admin_not_configured' });
+  if (pass !== expected) return res.status(401).json({ ok: false, error: 'bad_pass' });
   if (!ready()) return res.status(200).json({ ok: true, orders: [], note: 'odoo-not-configured' });
   try {
     const u = await uid();
